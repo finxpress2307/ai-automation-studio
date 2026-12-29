@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "defaults": {
+    "llm_provider": "gemini-2.5-flash",
+    "api_key_env": "GEMINI_API_KEY",
+    "headless": true,
+    "retry_policy": {
+      "max_attempts": 3,
+      "backoff_seconds": 15
+    },
+    "audit": {
+      "verify_http_200": true,
+      "verify_dom_state": true,
+      "log_dir": "logs/audit"
+    }
+  },
+  "tenants": {
+    "creator_alpha": {
+      "enabled": true,
+      "display_name": "Creator Alpha",
+      "niche": "AI Engineering & Developer Tooling",
+      "brand_voice": "Concise, technical, actionable tutorials",
+      "schedule_cron": "0 14 * * *",
+      "browser_profile_dir": ".profiles/creator_alpha",
+      "media_pipeline": {
+        "aspect_ratio": "16:9",
+        "target_fps": 30,
+        "video_codec": "libx264",
+        "extract_keyframes": true
+      },
+      "publishers": {
+        "youtube": {
+          "enabled": true,
+          "visibility": "public",
+          "default_tags": [
+            "AI",
+            "Automation",
+            "Python",
+            "Playwright"
+          ]
+        },
+        "x": {
+          "enabled": true,
+          "thread_mode": false
+        }
+      }
+    },
+    "creator_beta": {
+      "enabled": true,
+      "display_name": "Creator Beta",
+      "niche": "Short-Form Product Demos & Workflows",
+      "brand_voice": "Crisp, visual-first, high-retention hooks",
+      "schedule_cron": "0 18 * * 1,3,5",
+      "browser_profile_dir": ".profiles/creator_beta",
+      "media_pipeline": {
+        "aspect_ratio": "9:16",
+        "target_fps": 60,
+        "video_codec": "libx264",
+        "extract_keyframes": true
+      },
+      "publishers": {
+        "youtube_shorts": {
+          "enabled": true,
+          "visibility": "public",
+          "default_tags": [
+            "Shorts",
+            "Workflows",
+            "Tech"
+          ]
+        },
+        "instagram_reels": {
+          "enabled": false,
+          "visibility": "draft"
+        }
+      }
+    }
+  }
+}
